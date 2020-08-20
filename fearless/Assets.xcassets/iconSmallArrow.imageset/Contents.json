@@ -1,19 +1,8 @@
 {
   "images" : [
     {
-      "filename" : "path2Copy.png",
-      "idiom" : "universal",
-      "scale" : "1x"
-    },
-    {
-      "filename" : "path2Copy@2x.png",
-      "idiom" : "universal",
-      "scale" : "2x"
-    },
-    {
-      "filename" : "path2Copy@3x.png",
-      "idiom" : "universal",
-      "scale" : "3x"
+      "filename" : "iconSmallArrow.pdf",
+      "idiom" : "universal"
     }
   ],
   "info" : {
