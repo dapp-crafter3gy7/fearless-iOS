@@ -18,7 +18,8 @@ final class AccountImportInteractor: BaseAccountImportInteractor {
                    accountRepository: accountRepository,
                    operationManager: operationManager,
                    keystoreImportService: keystoreImportService,
-                   supportedAddressTypes: SNAddressType.supported)
+                   supportedAddressTypes: SNAddressType.supported,
+                   defaultAddressType: ConnectionItem.defaultConnection.type)
     }
 
     override func importAccountUsingOperation(_ importOperation: BaseOperation<AccountItem>) {
