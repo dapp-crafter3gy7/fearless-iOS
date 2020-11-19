@@ -14,7 +14,7 @@ class TriangularedButton: BackgroundedContentControl {
         return self.contentView as? ImageWithTitleView
     }
 
-    /// Returns backround view with rounded corners
+    /// Returns backround view with cut corners
     var triangularedView: TriangularedView? {
         return self.backgroundView as? TriangularedView
     }
