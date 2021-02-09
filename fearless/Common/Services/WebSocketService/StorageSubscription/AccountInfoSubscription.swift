@@ -3,6 +3,7 @@ import RobinHood
 
 final class AccountInfoSubscription: BaseStorageChildSubscription {
     let transferSubscription: TransferSubscription
+    let eventCenter: EventCenterProtocol
 
     init(transferSubscription: TransferSubscription,
          remoteStorageKey: Data,
@@ -12,13 +13,13 @@ final class AccountInfoSubscription: BaseStorageChildSubscription {
          logger: LoggerProtocol,
          eventCenter: EventCenterProtocol) {
         self.transferSubscription = transferSubscription
+        self.eventCenter = eventCenter
 
         super.init(remoteStorageKey: remoteStorageKey,
                    localStorageKey: localStorageKey,
                    storage: storage,
                    operationManager: operationManager,
-                   logger: logger,
-                   eventCenter: eventCenter)
+                   logger: logger)
     }
 
     override func handle(result: Result<DataProviderChange<ChainStorageItem>?, Error>, blockHash: Data?) {
