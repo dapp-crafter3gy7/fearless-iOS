@@ -230,6 +230,7 @@ extension StakingUnbondConfirmPresenter: StakingUnbondConfirmInteractorOutputPro
                 precision: chain.addressType.precision
             )
 
+            provideAssetViewModel()
             refreshFeeIfNeeded()
         case let .failure(error):
             logger?.error("Minimal balance fetching error: \(error)")
