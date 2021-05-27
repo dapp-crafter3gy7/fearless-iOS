@@ -107,7 +107,11 @@ class CrowdloanContributionSetupTests: XCTestCase {
         let completionExpectation = XCTestExpectation()
 
         stub(wireframe) { stub in
-            when(stub).showConfirmation(from: any(), inputAmount: any()).then { (_, amount) in
+            when(stub).showConfirmation(
+                from: any(),
+                paraId: any(),
+                inputAmount: any()
+            ).then { (_, _, amount) in
                 XCTAssertEqual(expectedAmount, amount)
                 completionExpectation.fulfill()
             }
