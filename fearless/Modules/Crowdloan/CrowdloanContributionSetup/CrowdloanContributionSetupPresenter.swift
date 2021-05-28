@@ -107,7 +107,7 @@ final class CrowdloanContributionSetupPresenter {
             return
         }
 
-        let viewModel = contributionViewModelFactory.createCrowdloanViewModel(
+        let viewModel = contributionViewModelFactory.createContributionSetupViewModel(
             from: crowdloan,
             displayInfo: displayInfo,
             metadata: metadata,
@@ -220,8 +220,11 @@ extension CrowdloanContributionSetupPresenter: CrowdloanContributionSetupPresent
             )
 
         ]).runValidation { [weak self] in
-            guard let strongSelf = self, let contribution = contributionDecimal else { return }
-            strongSelf.wireframe.showConfirmation(from: strongSelf.view, inputAmount: contribution)
+            guard
+                let strongSelf = self,
+                let contribution = contributionDecimal,
+                let paraId = strongSelf.crowdloan?.paraId else { return }
+            strongSelf.wireframe.showConfirmation(from: strongSelf.view, paraId: paraId, inputAmount: contribution)
         }
     }
 }
@@ -253,11 +256,11 @@ extension CrowdloanContributionSetupPresenter: CrowdloanContributionSetupInterac
     func didReceiveAccountInfo(result: Result<AccountInfo?, Error>) {
         switch result {
         case let .success(accountInfo):
-            totalBalanceValue = accountInfo?.data.total
+            totalBalanceValue = accountInfo?.data.total ?? 0
 
             balance = accountInfo.map {
                 Decimal.fromSubstrateAmount($0.data.available, precision: chain.addressType.precision)
-            } ?? nil
+            } ?? 0.0
 
             provideAssetVewModel()
             provideCrowdloanContributionViewModel()
