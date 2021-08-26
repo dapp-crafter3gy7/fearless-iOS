@@ -2,11 +2,11 @@ import UIKit
 import SoraFoundation
 import SoraUI
 
-protocol AnalyticsBottomSheetButtonModel {
+protocol AnalyticsMagentaButtonModel {
     func title(for locale: Locale) -> String
 }
 
-final class AnalyticsBottomSheetButton<T: AnalyticsBottomSheetButtonModel>: RoundedButton, Localizable {
+final class AnalyticsMagentaButton<T: AnalyticsMagentaButtonModel>: RoundedButton, Localizable {
     let model: T
 
     init(model: T) {
