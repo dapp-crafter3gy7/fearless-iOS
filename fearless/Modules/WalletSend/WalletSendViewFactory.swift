@@ -25,7 +25,8 @@ struct WalletSendViewFactory {
             localizationManager: LocalizationManager.shared,
             logger: Logger.shared,
             asset: asset,
-            receiverAddress: receiverAddress
+            receiverAddress: receiverAddress,
+            chain: chain
         )
 
         let view = WalletSendViewController(

@@ -12,6 +12,7 @@ final class WalletSendPresenter {
     let dataValidatingFactory: BaseDataValidatingFactoryProtocol
     let logger: LoggerProtocol?
     let asset: AssetModel
+    let chain: ChainModel
     let receiverAddress: String
 
     private var totalBalanceValue: BigUInt?
@@ -32,7 +33,8 @@ final class WalletSendPresenter {
         localizationManager: LocalizationManagerProtocol,
         logger: LoggerProtocol? = nil,
         asset: AssetModel,
-        receiverAddress: String
+        receiverAddress: String,
+        chain: ChainModel
     ) {
         self.interactor = interactor
         self.wireframe = wireframe
@@ -42,6 +44,7 @@ final class WalletSendPresenter {
         self.logger = logger
         self.asset = asset
         self.receiverAddress = receiverAddress
+        self.chain = chain
         self.localizationManager = localizationManager
     }
 
@@ -57,7 +60,14 @@ final class WalletSendPresenter {
     }
 
     private func provideAccountViewModel() -> AccountViewModel? {
-        accountViewModelFactory.buildViewModel(address: receiverAddress, locale: selectedLocale)
+        let title = R.string.localizable
+            .walletSendReceiverTitle(preferredLanguages: selectedLocale.rLanguages)
+
+        return accountViewModelFactory.buildViewModel(
+            title: title,
+            address: receiverAddress,
+            locale: selectedLocale
+        )
     }
 
     private func provideAssetVewModel() -> AssetBalanceViewModelProtocol? {
@@ -138,32 +148,33 @@ extension WalletSendPresenter: WalletSendPresenterProtocol {
             (fee?.toSubstrateAmount(precision: Int16(asset.precision)) ?? 0)
 
         DataValidationRunner(validators: [
-            dataValidatingFactory.has(fee: fee, locale: selectedLocale, onError: { [weak self] in
-                self?.refreshFee()
-            }),
-
-            dataValidatingFactory.canPayFeeAndAmount(
-                balance: balance,
-                fee: fee,
-                spendingAmount: sendAmountDecimal,
-                locale: selectedLocale
-            ),
-
-            dataValidatingFactory.exsitentialDepositIsNotViolated(
-                spendingAmount: spendingValue,
-                totalAmount: totalBalanceValue,
-                minimumBalance: minimumBalance,
-                locale: selectedLocale
-            )
+            //            dataValidatingFactory.has(fee: fee, locale: selectedLocale, onError: { [weak self] in
+//                self?.refreshFee()
+//            }),
+//
+//            dataValidatingFactory.canPayFeeAndAmount(
+//                balance: balance,
+//                fee: fee,
+//                spendingAmount: sendAmountDecimal,
+//                locale: selectedLocale
+//            ),
+//
+//            dataValidatingFactory.exsitentialDepositIsNotViolated(
+//                spendingAmount: spendingValue,
+//                totalAmount: totalBalanceValue,
+//                minimumBalance: minimumBalance,
+//                locale: selectedLocale
+//            )
 
         ]).runValidation { [weak self] in
             guard let strongSelf = self, let amount = sendAmountDecimal else { return }
-//            strongSelf.wireframe.showConfirmation(
-//                from: strongSelf.view,
-//                paraId: paraId,
-//                inputAmount: contribution,
-//                bonusService: strongSelf.bonusService
-//            )
+            strongSelf.wireframe.presentConfirm(
+                from: strongSelf.view,
+                chain: strongSelf.chain,
+                asset: strongSelf.asset,
+                receiverAddress: strongSelf.receiverAddress,
+                amount: amount
+            )
         }
     }
 }
