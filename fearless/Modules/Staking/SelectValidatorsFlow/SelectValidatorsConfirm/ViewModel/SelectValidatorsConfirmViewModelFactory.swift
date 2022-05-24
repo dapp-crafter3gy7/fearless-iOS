@@ -3,17 +3,7 @@ import FearlessUtils
 import CommonWallet
 import SoraFoundation
 
-protocol SelectValidatorsConfirmViewModelFactoryProtocol {
-    func createViewModel(
-        from state: SelectValidatorsConfirmationModel,
-        asset: AssetModel
-    ) throws
-        -> LocalizableResource<SelectValidatorsConfirmViewModel>
-
-    func createHints(from duration: StakingDuration) -> LocalizableResource<[TitleIconViewModel]>
-}
-
-final class SelectValidatorsConfirmViewModelFactory: SelectValidatorsConfirmViewModelFactoryProtocol {
+final class SelectValidatorsConfirmViewModelFactory {
     private lazy var iconGenerator = PolkadotIconGenerator()
     private lazy var amountFactory: AssetBalanceFormatterFactoryProtocol = AssetBalanceFormatterFactory()
 
