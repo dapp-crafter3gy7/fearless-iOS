@@ -22,7 +22,7 @@ final class ValidatorListFilterRelaychainViewModelState: ValidatorListFilterView
 
 extension ValidatorListFilterRelaychainViewModelState: ValidatorListFilterUserInputHandler {
     func toggleFilterItem(at index: Int) {
-        guard let filter = ValidatorListFilterRow(rawValue: index) else {
+        guard let filter = ValidatorListRelaychainFilterRow(rawValue: index) else {
             return
         }
 
@@ -44,7 +44,7 @@ extension ValidatorListFilterRelaychainViewModelState: ValidatorListFilterUserIn
     }
 
     func selectFilterItem(at index: Int) {
-        guard let sortRow = ValidatorListSortRow(rawValue: index) else {
+        guard let sortRow = ValidatorListRelaychainSortRow(rawValue: index) else {
             return
         }
 

@@ -6,7 +6,7 @@ final class ValidatorListFilterRelaychainViewModelFactory {
         locale: Locale
     ) -> ValidatorListFilterViewModelSection {
         let cellViewModels: [SelectableViewModel<TitleWithSubtitleViewModel>] =
-            ValidatorListFilterRow.allCases.map { row in
+            ValidatorListRelaychainFilterRow.allCases.map { row in
                 switch row {
                 case .withoutIdentity:
                     return SelectableViewModel(
@@ -51,7 +51,7 @@ final class ValidatorListFilterRelaychainViewModelFactory {
         locale: Locale
     ) -> ValidatorListFilterViewModelSection {
         let cellViewModels: [SelectableViewModel<TitleWithSubtitleViewModel>] =
-            ValidatorListSortRow.allCases.map { row in
+            ValidatorListRelaychainSortRow.allCases.map { row in
                 switch row {
                 case .estimatedReward:
                     let titleSubtitleViewModel = TitleWithSubtitleViewModel(

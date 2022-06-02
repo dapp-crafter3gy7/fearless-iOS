@@ -30,6 +30,8 @@ final class SelectedValidatorListRelaychainViewModelState: SelectedValidatorList
             return .relaychainInitiated(targets: selectedValidatorList, maxTargets: maxTargets, bonding: state)
         case let .relaychainExisting(_, maxTargets, state):
             return .relaychainExisting(targets: selectedValidatorList, maxTargets: maxTargets, bonding: state)
+        default:
+            return nil
         }
     }
 }
@@ -42,6 +44,6 @@ extension SelectedValidatorListRelaychainViewModelState: SelectedValidatorListUs
 
         stateListener?.modelStateDidChanged(viewModelState: self)
 
-        delegate?.didRemove(validator)
+        delegate?.didRemove(validatorAddress: validator.address)
     }
 }
