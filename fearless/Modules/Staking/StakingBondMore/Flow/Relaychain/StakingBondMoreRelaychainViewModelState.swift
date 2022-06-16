@@ -91,6 +91,10 @@ extension StakingBondMoreRelaychainViewModelState: StakingBondMoreViewModelState
             try builder.adding(call: bondExtra)
         }
     }
+
+    var bondMoreConfirmationFlow: StakingBondMoreConfirmationFlow? {
+        .relaychain(amount: amount)
+    }
 }
 
 extension StakingBondMoreRelaychainViewModelState: StakingBondMoreRelaychainStrategyOutput {

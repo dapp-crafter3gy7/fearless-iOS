@@ -90,6 +90,14 @@ final class StakingUnbondSetupRelaychainViewModelState: StakingUnbondSetupViewMo
             try builder.adding(call: chillCall).adding(call: unbondCall).adding(call: setPayeeCall)
         }
     }
+
+    var confirmationFlow: StakingUnbondConfirmFlow? {
+        guard let inputAmount = inputAmount else {
+            return nil
+        }
+
+        return .relaychain(amount: inputAmount)
+    }
 }
 
 extension StakingUnbondSetupRelaychainViewModelState: StakingUnbondSetupRelaychainStrategyOutput {
