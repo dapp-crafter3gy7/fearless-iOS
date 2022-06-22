@@ -1,27 +1,10 @@
 import Foundation
 
 enum NominationViewStatus {
-    enum ValidatorStatus {
-        case undefined
-        case active(EraIndex)
-        case inactive(EraIndex)
-        case waiting(eraCountdown: EraCountdown?, nominationEra: EraIndex)
-    }
-
-    enum CollatorStatus {
-        case active(String)
-        case idle(String)
-        case leaving(String)
-        case undefined
-    }
-
-    enum StatusInfo {
-        case era(EraIndex)
-        case countdown(String)
-    }
-
-    case relaychain(ValidatorStatus)
-    case parachain(CollatorStatus)
+    case undefined
+    case active(era: EraIndex)
+    case inactive(era: EraIndex)
+    case waiting(eraCountdown: EraCountdown?, nominationEra: EraIndex)
 }
 
 protocol NominationViewModelProtocol {
@@ -31,7 +14,6 @@ protocol NominationViewModelProtocol {
     var totalRewardPrice: String { get }
     var status: NominationViewStatus { get }
     var hasPrice: Bool { get }
-    var name: String? { get }
 }
 
 struct NominationViewModel: NominationViewModelProtocol {
@@ -41,5 +23,4 @@ struct NominationViewModel: NominationViewModelProtocol {
     let totalRewardPrice: String
     let status: NominationViewStatus
     let hasPrice: Bool
-    let name: String?
 }
