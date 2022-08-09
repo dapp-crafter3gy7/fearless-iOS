@@ -14,14 +14,12 @@ final class AssetListInteractor {
 
     init(
         chainAssetFetching: ChainAssetFetchingProtocol,
-        pricesProvider: AnySingleValueProvider<[PriceData]>?,
         accountInfoSubscriptionAdapter: AccountInfoSubscriptionAdapterProtocol,
         priceLocalSubscriptionFactory: PriceProviderFactoryProtocol,
         assetRepository: AnyDataProviderRepository<AssetModel>,
         operationQueue: OperationQueue
     ) {
         self.chainAssetFetching = chainAssetFetching
-        self.pricesProvider = pricesProvider
         self.accountInfoSubscriptionAdapter = accountInfoSubscriptionAdapter
         self.priceLocalSubscriptionFactory = priceLocalSubscriptionFactory
         self.assetRepository = assetRepository
@@ -60,13 +58,7 @@ extension AssetListInteractor: AssetListInteractorInput {
 
 private extension AssetListInteractor {
     func subscribeToPrice(for chainAssets: [ChainAsset]) {
-        var pricesIds: [AssetModel.PriceId] = []
-
-        chainAssets.forEach { chainAsset in
-            if let priceId = chainAsset.asset.priceId {
-                pricesIds.append(priceId)
-            }
-        }
+        let pricesIds = chainAssets.compactMap(\.asset.priceId)
         pricesProvider = subscribeToPrices(for: pricesIds)
     }
 
@@ -104,6 +96,7 @@ extension AssetListInteractor: PriceLocalStorageSubscriber, PriceLocalSubscripti
         case .failure:
             break
         }
+
         presenter?.didReceivePricesData(result: result)
     }
 }
