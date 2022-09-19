@@ -135,4 +135,11 @@ extension StakingPayoutConfirmationRelaychainViewModelFactory: StakingPayoutConf
 
         return viewModel
     }
+
+    func createSinglePayoutConfirmationViewModel(
+        viewModelState _: StakingPayoutConfirmationViewModelState,
+        priceData _: PriceData?
+    ) -> StakingPayoutConfirmationViewModel? {
+        nil
+    }
 }
