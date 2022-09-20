@@ -144,6 +144,8 @@ final class StakingBMConfirmationViewLayout: UIView {
             stakeAmountView.bind(viewModel: stakeViewModel)
         }
 
+        amountView.valueTop.text = confirmationViewModel.amountString.value(for: locale)
+
         setNeedsLayout()
     }
 
@@ -154,9 +156,9 @@ final class StakingBMConfirmationViewLayout: UIView {
         setNeedsLayout()
     }
 
-    func bind(assetViewModel: AssetBalanceViewModelProtocol) {
-        amountView.valueTop.text = assetViewModel.balance
-        amountView.valueBottom.text = assetViewModel.price
+    func bind(assetViewModel _: AssetBalanceViewModelProtocol) {
+//        amountView.valueTop.text = assetViewModel.balance
+//        amountView.valueBottom.text = assetViewModel.price
 
         setNeedsLayout()
     }
