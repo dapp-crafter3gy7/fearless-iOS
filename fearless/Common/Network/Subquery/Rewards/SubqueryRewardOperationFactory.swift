@@ -6,33 +6,6 @@ enum SubqueryRewardOperationFactoryError: Error {
     case urlMissing
 }
 
-protocol SubqueryRewardOperationFactoryProtocol {
-    func createHistoryOperation(
-        address: String,
-        startTimestamp: Int64?,
-        endTimestamp: Int64?
-    ) -> BaseOperation<SubqueryRewardOrSlashData>
-
-    func createDelegatorRewardsOperation(
-        address: String,
-        startTimestamp: Int64?,
-        endTimestamp: Int64?
-    ) -> BaseOperation<SubqueryDelegatorHistoryData>
-
-    func createAprOperation(
-        for idsClosure: @escaping () throws -> [AccountId],
-        dependingOn roundIdOperation: BaseOperation<String>
-    ) -> BaseOperation<SubqueryCollatorDataResponse>
-
-    func createLastRoundOperation() -> BaseOperation<String>
-}
-
-extension SubqueryRewardOperationFactoryProtocol {
-    func createHistoryOperation(address: String) -> BaseOperation<SubqueryRewardOrSlashData> {
-        createHistoryOperation(address: address, startTimestamp: nil, endTimestamp: nil)
-    }
-}
-
 final class SubqueryRewardOperationFactory {
     let url: URL?
 
@@ -159,7 +132,7 @@ final class SubqueryRewardOperationFactory {
     }
 }
 
-extension SubqueryRewardOperationFactory: SubqueryRewardOperationFactoryProtocol {
+extension SubqueryRewardOperationFactory: RewardOperationFactoryProtocol {
     func createLastRoundOperation() -> BaseOperation<String> {
         let requestFactory = BlockNetworkRequestFactory { [weak self] in
             guard let url = self?.url else {
