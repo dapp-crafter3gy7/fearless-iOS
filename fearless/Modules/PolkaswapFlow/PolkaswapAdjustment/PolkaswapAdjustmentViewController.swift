@@ -1,6 +1,5 @@
 import UIKit
 import SoraFoundation
-
 import SnapKit
 
 final class PolkaswapAdjustmentViewController: UIViewController, ViewHolder, HiddableBarWhenPushed {
