@@ -40,7 +40,7 @@ final class LiquidityPoolSupplyAssembly {
 
         let interactor = LiquidityPoolSupplyInteractor(lpOperationService: lpOperationService, lpDataService: lpDataService, liquidityPair: liquidityPair, priceLocalSubscriber: PriceLocalStorageSubscriberImpl.shared, chain: chain, accountInfoSubscriptionAdapter: accountInfoSubscriptionAdapter)
         let router = LiquidityPoolSupplyRouter()
-
+        let dataValidatingFactory = SendDataValidatingFactory(presentable: router)
         let presenter = LiquidityPoolSupplyPresenter(
             interactor: interactor,
             router: router,
@@ -49,13 +49,16 @@ final class LiquidityPoolSupplyAssembly {
             chain: chain,
             logger: Logger.shared,
             wallet: wallet,
-            dataValidatingFactory: SendDataValidatingFactory(presentable: router)
+            dataValidatingFactory: dataValidatingFactory,
+            viewModelFactory: LiquidityPoolSupplyViewModelFactoryDefault()
         )
 
         let view = LiquidityPoolSupplyViewController(
             output: presenter,
             localizationManager: localizationManager
         )
+
+        dataValidatingFactory.view = view
 
         return (view, presenter)
     }

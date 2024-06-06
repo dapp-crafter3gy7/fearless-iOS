@@ -11,6 +11,8 @@ protocol LiquidityPoolSupplyInteractorOutput: AnyObject {
     func didReceiveFeeError(_ error: Error)
     func didReceivePricesData(result: Result<[PriceData], Error>)
     func didReceiveAccountInfo(result: Result<AccountInfo?, Error>, for chainAsset: ChainAsset)
+    func didReceivePoolAPY(apyInfo: PoolApyInfo?)
+    func didReceivePoolApyError(error: Error)
 }
 
 final class LiquidityPoolSupplyInteractor {
@@ -82,6 +84,7 @@ extension LiquidityPoolSupplyInteractor: LiquidityPoolSupplyInteractorInput {
         fetchDexId()
         subscribeToPrices()
         subscribeToAccountInfo()
+        fetchApy()
     }
 
     func estimateFee(supplyLiquidityInfo: SupplyLiquidityInfo) {
@@ -91,6 +94,26 @@ extension LiquidityPoolSupplyInteractor: LiquidityPoolSupplyInteractorInput {
                 output?.didReceiveFee(fee)
             } catch {
                 output?.didReceiveFeeError(error)
+            }
+        }
+    }
+
+    func fetchApy() {
+        guard let reservesId = liquidityPair.reservesId else {
+            return
+        }
+
+        Task {
+            do {
+                let apy = try await lpDataService.fetchPoolsAPY()
+                let address = try AddressFactory.address(for: Data(hex: reservesId), chain: chain)
+                await MainActor.run {
+                    output?.didReceivePoolAPY(apyInfo: apy.first(where: { $0.poolId == address }))
+                }
+            } catch {
+                await MainActor.run {
+                    output?.didReceivePoolApyError(error: error)
+                }
             }
         }
     }
