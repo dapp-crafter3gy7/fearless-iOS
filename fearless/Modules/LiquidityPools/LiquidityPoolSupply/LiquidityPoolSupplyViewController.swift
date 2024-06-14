@@ -132,6 +132,8 @@ final class LiquidityPoolSupplyViewController: UIViewController, ViewHolder, Hid
 
 extension LiquidityPoolSupplyViewController: LiquidityPoolSupplyViewInput {
     func didReceiveSwapQuoteReady() {
+        print("Swap quotes ready")
+
         rootView.swapFromInputView.textField.isUserInteractionEnabled = true
         rootView.swapToInputView.textField.isUserInteractionEnabled = true
     }

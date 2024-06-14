@@ -60,6 +60,11 @@ final class PolkaswapAdjustmentViewLayout: UIView {
     let fromPerToPriceView = UIFactory.default.createMultiView()
     let toPerFromPriceView = UIFactory.default.createMultiView()
     let networkFeeView = UIFactory.default.createMultiView()
+    let bannerButton: UIButton = {
+        let button = UIButton()
+        button.setImage(R.image.iconLpBanner(), for: .normal)
+        return button
+    }()
 
     private lazy var multiViews = [
         minMaxReceivedView,
@@ -180,6 +185,7 @@ final class PolkaswapAdjustmentViewLayout: UIView {
 
     private func setupContentsLayout() {
         addSubview(contentView)
+        addSubview(bannerButton)
         addSubview(previewButton)
 
         contentView.snp.makeConstraints { make in
@@ -192,6 +198,12 @@ final class PolkaswapAdjustmentViewLayout: UIView {
             make.leading.trailing.equalToSuperview().inset(UIConstants.bigOffset)
             make.height.equalTo(UIConstants.actionHeight)
             keyboardAdoptableConstraint = make.bottom.equalToSuperview().inset(UIConstants.bigOffset).constraint
+        }
+
+        bannerButton.snp.makeConstraints { make in
+            make.leading.trailing.equalToSuperview().inset(16)
+            make.height.equalTo(139)
+            make.bottom.equalTo(previewButton.snp.top).inset(-16)
         }
 
         let switchInputsView = createSwitchInputsView()

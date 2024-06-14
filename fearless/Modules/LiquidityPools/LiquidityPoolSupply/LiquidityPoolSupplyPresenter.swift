@@ -47,7 +47,6 @@ final class LiquidityPoolSupplyPresenter {
     private var swapFromChainAsset: ChainAsset?
     private var swapToChainAsset: ChainAsset?
     private var prices: [PriceData]?
-    private var swapVariant: SwapVariant = .desiredInput
 
     private var apyInfo: PoolApyInfo?
     private var slippadgeTolerance: Float = Constants.slippadgeTolerance
@@ -353,7 +352,6 @@ extension LiquidityPoolSupplyPresenter: LiquidityPoolSupplyViewOutput {
     func selectFromAmountPercentage(_ percentage: Float) {
         runLoadingState()
 
-        swapVariant = .desiredInput
         baseAssetInputResult = .rate(Decimal(Double(percentage)))
 
         let baseAssetAbsolulteValue = baseAssetInputResult?.absoluteValue(from: baseAssetBalance.or(.zero))
@@ -369,7 +367,6 @@ extension LiquidityPoolSupplyPresenter: LiquidityPoolSupplyViewOutput {
     func updateFromAmount(_ newValue: Decimal) {
         runLoadingState()
 
-        swapVariant = .desiredInput
         baseAssetInputResult = .absolute(newValue)
 
         let baseAssetAbsolulteValue = baseAssetInputResult?.absoluteValue(from: baseAssetBalance.or(.zero))
@@ -385,7 +382,6 @@ extension LiquidityPoolSupplyPresenter: LiquidityPoolSupplyViewOutput {
     func selectToAmountPercentage(_ percentage: Float) {
         runLoadingState()
 
-        swapVariant = .desiredOutput
         targetAssetInputResult = .rate(Decimal(Double(percentage)))
 
         let targetAssetAbsoluteValue = targetAssetInputResult?.absoluteValue(from: targetAssetBalance.or(.zero))
@@ -401,7 +397,6 @@ extension LiquidityPoolSupplyPresenter: LiquidityPoolSupplyViewOutput {
     func updateToAmount(_ newValue: Decimal) {
         runLoadingState()
 
-        swapVariant = .desiredOutput
         targetAssetInputResult = .absolute(newValue)
 
         let targetAssetAbsoluteValue = targetAssetInputResult?.absoluteValue(from: targetAssetBalance.or(.zero))
