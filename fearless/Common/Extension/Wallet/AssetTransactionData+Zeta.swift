@@ -11,7 +11,7 @@ extension AssetTransactionData {
         asset: AssetModel
     ) -> AssetTransactionData {
         let peerAddress = item.from.hash == address ? item.to.hash : item.from.hash
-        let type = item.from.hash == address ? TransactionType.outgoing : TransactionType.incoming
+        let type = item.from.hash.lowercased() == address.lowercased() ? TransactionType.outgoing : TransactionType.incoming
 
         let timestamp: Int64 = {
             let locale = LocalizationManager.shared.selectedLocale
